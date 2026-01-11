@@ -1,0 +1,43 @@
+<div class="container">
+  <h2 *ngIf="evento">Asistentes de {{ evento.nombre }}</h2>
+  <h2 *ngIf="!evento">Todos los Asistentes</h2>
+
+  <div class="actions">
+    <a [routerLink]="['/asistente-form', eventoId || 0]" class="btn btn-primary">+ Nuevo Asistente</a>
+    <a routerLink="/eventos" class="btn btn-secondary">Volver a Eventos</a>
+  </div>
+
+  <div class="asistentes-table" *ngIf="asistentes.length > 0; else noAsistentes">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombres</th>
+          <th>Apellido Paterno</th>
+          <th>Apellido Materno</th>
+          <th>Email</th>
+          <th>Fecha de Registro</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let asistente of asistentes">
+          <td>{{ asistente.id }}</td>
+          <td>{{ asistente.nombres }}</td>
+          <td>{{ asistente.apellidoPaterno }}</td>
+          <td>{{ asistente.apellidoMaterno }}</td>
+          <td>{{ asistente.email }}</td>
+          <td>{{ asistente.fechaRegistro }}</td>
+          <td>
+            <a [routerLink]="['/asistente-form', asistente.id]" class="btn btn-sm btn-warning">Editar</a>
+            <button (click)="eliminarAsistente(asistente.id)" class="btn btn-sm btn-danger">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noAsistentes>
+    <p class="no-data">No hay asistentes registrados.</p>
+  </ng-template>
+</div>

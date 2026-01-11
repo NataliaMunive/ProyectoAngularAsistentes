@@ -1,0 +1,84 @@
+<div class="container">
+  <h2>{{ isEditing ? 'Editar Evento' : 'Crear Nuevo Evento' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="guardarEvento()" class="form">
+    <div class="form-group">
+      <label for="nombre">Nombre del Evento:</label>
+      <input
+        type="text"
+        id="nombre"
+        formControlName="nombre"
+        class="form-control"
+        placeholder="Ej. Conferencia Angular"
+      />
+      <div class="error" *ngIf="nombre?.invalid && nombre?.touched">
+        <span *ngIf="nombre?.errors?.['required']">El nombre es requerido</span>
+        <span *ngIf="nombre?.errors?.['minlength']">El nombre debe tener al menos 3 caracteres</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción:</label>
+      <textarea
+        id="descripcion"
+        formControlName="descripcion"
+        class="form-control"
+        rows="4"
+        placeholder="Describe el evento..."
+      ></textarea>
+      <div class="error" *ngIf="descripcion?.invalid && descripcion?.touched">
+        <span *ngIf="descripcion?.errors?.['required']">La descripción es requerida</span>
+        <span *ngIf="descripcion?.errors?.['minlength']">La descripción debe tener al menos 10 caracteres</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="fecha">Fecha:</label>
+      <input
+        type="date"
+        id="fecha"
+        formControlName="fecha"
+        class="form-control"
+      />
+      <div class="error" *ngIf="fecha?.invalid && fecha?.touched">
+        <span *ngIf="fecha?.errors?.['required']">La fecha es requerida</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="ubicacion">Ubicación:</label>
+      <input
+        type="text"
+        id="ubicacion"
+        formControlName="ubicacion"
+        class="form-control"
+        placeholder="Ej. Auditorio Principal"
+      />
+      <div class="error" *ngIf="ubicacion?.invalid && ubicacion?.touched">
+        <span *ngIf="ubicacion?.errors?.['required']">La ubicación es requerida</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="capacidad">Capacidad (personas):</label>
+      <input
+        type="number"
+        id="capacidad"
+        formControlName="capacidad"
+        class="form-control"
+        min="1"
+      />
+      <div class="error" *ngIf="capacidad?.invalid && capacidad?.touched">
+        <span *ngIf="capacidad?.errors?.['required']">La capacidad es requerida</span>
+        <span *ngIf="capacidad?.errors?.['min']">La capacidad debe ser mayor a 0</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="form.invalid" class="btn btn-primary">
+        {{ isEditing ? 'Actualizar' : 'Crear' }}
+      </button>
+      <button type="button" (click)="cancelar()" class="btn btn-secondary">Cancelar</button>
+    </div>
+  </form>
+</div>

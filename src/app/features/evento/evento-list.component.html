@@ -1,0 +1,23 @@
+<div class="container">
+  <h2>Eventos</h2>
+  <a routerLink="/evento-form" class="btn btn-primary">+ Nuevo Evento</a>
+
+  <div class="eventos-grid" *ngIf="eventos.length > 0; else noEventos">
+    <div class="evento-card" *ngFor="let evento of eventos">
+      <h3>{{ evento.nombre }}</h3>
+      <p><strong>Descripción:</strong> {{ evento.descripcion }}</p>
+      <p><strong>Fecha:</strong> {{ evento.fecha }}</p>
+      <p><strong>Ubicación:</strong> {{ evento.ubicacion }}</p>
+      <p><strong>Capacidad:</strong> {{ evento.capacidad }} personas</p>
+      <div class="actions">
+        <a [routerLink]="['/evento-form', evento.id]" class="btn btn-warning">Editar</a>
+        <a [routerLink]="['/asistentes', evento.id]" class="btn btn-info">Ver Asistentes</a>
+        <button (click)="eliminarEvento(evento.id)" class="btn btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noEventos>
+    <p class="no-data">No hay eventos registrados. <a routerLink="/evento-form">Crear uno</a></p>
+  </ng-template>
+</div>

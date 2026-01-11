@@ -1,0 +1,40 @@
+<div class="container">
+  <h2>Calculadora Simple</h2>
+
+  <div class="calculator">
+    <div class="form-group">
+      <label for="num1">Primer Número:</label>
+      <input
+        type="number"
+        id="num1"
+        [(ngModel)]="num1"
+        class="form-control"
+        placeholder="Ingresa el primer número"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="num2">Segundo Número:</label>
+      <input
+        type="number"
+        id="num2"
+        [(ngModel)]="num2"
+        class="form-control"
+        placeholder="Ingresa el segundo número"
+      />
+    </div>
+
+    <div class="buttons">
+      <button (click)="sumar()" class="btn btn-primary">+ Sumar</button>
+      <button (click)="restar()" class="btn btn-warning">- Restar</button>
+      <button (click)="multiplicar()" class="btn btn-info">× Multiplicar</button>
+      <button (click)="dividir()" class="btn btn-success">÷ Dividir</button>
+      <button (click)="limpiar()" class="btn btn-danger">Limpiar</button>
+    </div>
+
+    <div class="result" *ngIf="resultado !== null">
+      <h3>Resultado de la {{ operacion }}:</h3>
+      <p class="result-value">{{ num1 }} {{ operacion === 'suma' ? '+' : operacion === 'resta' ? '-' : operacion === 'multiplicación' ? '×' : '÷' }} {{ num2 }} = <strong>{{ resultado }}</strong></p>
+    </div>
+  </div>
+</div>
